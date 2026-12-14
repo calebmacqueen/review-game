@@ -2,6 +2,7 @@ import { Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { MatButtonModule } from '@angular/material/button';
+import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { Category } from '../interfaces/category';
 import { ThemeToggleComponent } from '../theme-toggle/theme-toggle.component';
 import { TEAM_COLORS, TeamConfiguration } from '../interfaces/team';
@@ -9,16 +10,24 @@ import { TEAM_COLORS, TeamConfiguration } from '../interfaces/team';
 export interface GameSettingsDialogData {
   board: Category[];
   teams: TeamConfiguration[];
+  showVerseReferenceBonus: boolean;
 }
 
 export interface GameSettingsDialogResult {
   board: Category[];
   teams: TeamConfiguration[];
+  showVerseReferenceBonus: boolean;
 }
 
 @Component({
   selector: 'game-settings-dialog',
-  imports: [FormsModule, MatDialogModule, MatButtonModule, ThemeToggleComponent],
+  imports: [
+    FormsModule,
+    MatDialogModule,
+    MatButtonModule,
+    MatSlideToggleModule,
+    ThemeToggleComponent
+  ],
   templateUrl: './game-settings-dialog.component.html',
   styleUrls: ['./game-settings-dialog.component.css']
 })

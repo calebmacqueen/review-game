@@ -3,8 +3,11 @@
     <div class="dialog-body">
       <p class="question-text">{{ data.questionText }}</p>
       <p class="points">Points: {{ data.points }}</p>
-      <mat-checkbox class="verse-ref" (change)="onVerseChange($event)" name="verse-ref">Verse Reference
-        +100</mat-checkbox>
+      @if (data.showVerseReferenceBonus !== false) {
+        <mat-checkbox class="verse-ref" (change)="onVerseChange($event)" name="verse-ref">
+          Verse Reference +100
+        </mat-checkbox>
+      }
     </div>
   </mat-card-content>
   <mat-card-actions align="end" class="actions">

@@ -16,7 +16,12 @@ describe('QuestionDialogComponent', () => {
       providers: [
         {
           provide: MAT_DIALOG_DATA,
-          useValue: { questionText: 'Question', points: 100, teams }
+          useValue: {
+            questionText: 'Question',
+            points: 100,
+            teams,
+            showVerseReferenceBonus: true
+          }
         },
         { provide: MatDialogRef, useValue: { close: () => undefined } }
       ]
@@ -31,5 +36,28 @@ describe('QuestionDialogComponent', () => {
     expect(element.querySelector('[data-team="purple"]')?.textContent).toContain(
       'Award Violet Team'
     );
+  });
+
+  it('hides the verse reference bonus checkbox when disabled in settings', async () => {
+    await TestBed.configureTestingModule({
+      imports: [QuestionDialogComponent],
+      providers: [
+        {
+          provide: MAT_DIALOG_DATA,
+          useValue: {
+            questionText: 'Question',
+            points: 100,
+            teams: DEFAULT_TEAMS,
+            showVerseReferenceBonus: false
+          }
+        },
+        { provide: MatDialogRef, useValue: { close: () => undefined } }
+      ]
+    }).compileComponents();
+
+    const fixture = TestBed.createComponent(QuestionDialogComponent);
+    fixture.detectChanges();
+
+    expect((fixture.nativeElement as HTMLElement).querySelector('.verse-ref')).toBeNull();
   });
 });

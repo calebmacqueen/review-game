@@ -20,6 +20,9 @@ import { DEFAULT_TEAMS, TeamConfiguration } from '../interfaces/team';
 export class App {
   board = signal(this.copyBoard(GameBoard));
   teams = signal(this.copyTeams(DEFAULT_TEAMS));
+  showVerseReferenceBonus = signal(
+    localStorage.getItem('app-show-verse-reference-bonus') !== 'false'
+  );
   private readonly dialog = inject(MatDialog);
 
   openSettings() {
@@ -32,7 +35,8 @@ export class App {
       maxHeight: '90vh',
       data: {
         board: this.copyBoard(this.board()),
-        teams: this.copyTeams(this.teams())
+        teams: this.copyTeams(this.teams()),
+        showVerseReferenceBonus: this.showVerseReferenceBonus()
       },
       autoFocus: false
     });
@@ -41,6 +45,11 @@ export class App {
       if (result) {
         this.board.set(result.board);
         this.teams.set(result.teams);
+        this.showVerseReferenceBonus.set(result.showVerseReferenceBonus);
+        localStorage.setItem(
+          'app-show-verse-reference-bonus',
+          result.showVerseReferenceBonus.toString()
+        );
       }
     });
   }

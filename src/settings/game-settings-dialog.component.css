@@ -23,6 +23,12 @@ h3 {
   margin: 0;
 }
 
+.appearance-toggles {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
 .team-settings {
   padding: 8px 0 12px;
   border-bottom: 1px solid var(--mat-sys-outline-variant, #ccc);
@@ -97,6 +103,12 @@ textarea {
 }
 
 @media (max-width: 600px) {
+  .appearance-toggles {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+
   .team-setting {
     grid-template-columns: minmax(0, 1fr);
     gap: 8px;

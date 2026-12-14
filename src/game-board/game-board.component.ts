@@ -23,6 +23,7 @@ interface QuestionCell {
 export class GameBoardComponent {
   board = input.required<Category[]>();
   teams = input<TeamConfiguration[]>(DEFAULT_TEAMS);
+  showVerseReferenceBonus = input(true);
 
   // default question to guaruntee not null
   selectedId: string | null = null;
@@ -52,6 +53,7 @@ export class GameBoardComponent {
         questionText: cell.question,
         points: cell.points,
         teams: this.teams().filter((team) => team.enabled),
+        showVerseReferenceBonus: this.showVerseReferenceBonus(),
         id: qid,
       }
     });

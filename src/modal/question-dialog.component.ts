@@ -9,6 +9,7 @@ export interface QuestionDialogData {
   questionText: string;
   points: number;
   teams: TeamConfiguration[];
+  showVerseReferenceBonus?: boolean;
   id?: string;
 }
 

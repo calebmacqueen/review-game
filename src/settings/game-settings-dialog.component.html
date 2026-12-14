@@ -3,7 +3,15 @@
 <mat-dialog-content>
   <section class="appearance-setting" aria-label="Appearance settings">
     <h3>Appearance</h3>
-    <theme-toggle></theme-toggle>
+    <div class="appearance-toggles">
+      <theme-toggle></theme-toggle>
+      <mat-slide-toggle
+        [(ngModel)]="data.showVerseReferenceBonus"
+        [ngModelOptions]="{ standalone: true }"
+      >
+        Show verse reference bonus
+      </mat-slide-toggle>
+    </div>
   </section>
 
   <section class="team-settings" aria-label="Team settings">
