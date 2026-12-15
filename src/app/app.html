@@ -8,5 +8,11 @@
   >
     Settings
   </button>
-  <game-board [board]="board()" [teams]="teams()"></game-board>
+  <game-board
+    [board]="board()"
+    [teams]="teams()"
+    [showVerseReferenceBonus]="showVerseReferenceBonus()"
+    [showStopwatch]="showStopwatch()"
+    [stopwatchTargetSeconds]="stopwatchTargetSeconds()"
+  ></game-board>
 </div>

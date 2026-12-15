@@ -20,6 +20,11 @@ import { DEFAULT_TEAMS, TeamConfiguration } from '../interfaces/team';
 export class App {
   board = signal(this.copyBoard(GameBoard));
   teams = signal(this.copyTeams(DEFAULT_TEAMS));
+  showVerseReferenceBonus = signal(
+    localStorage.getItem('app-show-verse-reference-bonus') !== 'false'
+  );
+  showStopwatch = signal(localStorage.getItem('app-show-stopwatch') !== 'false');
+  stopwatchTargetSeconds = signal(this.loadStopwatchTargetSeconds());
   private readonly dialog = inject(MatDialog);
 
   openSettings() {
@@ -32,7 +37,10 @@ export class App {
       maxHeight: '90vh',
       data: {
         board: this.copyBoard(this.board()),
-        teams: this.copyTeams(this.teams())
+        teams: this.copyTeams(this.teams()),
+        showVerseReferenceBonus: this.showVerseReferenceBonus(),
+        showStopwatch: this.showStopwatch(),
+        stopwatchTargetSeconds: this.stopwatchTargetSeconds()
       },
       autoFocus: false
     });
@@ -41,8 +49,30 @@ export class App {
       if (result) {
         this.board.set(result.board);
         this.teams.set(result.teams);
+        this.showVerseReferenceBonus.set(result.showVerseReferenceBonus);
+        this.showStopwatch.set(result.showStopwatch);
+        this.stopwatchTargetSeconds.set(result.stopwatchTargetSeconds);
+        localStorage.setItem(
+          'app-show-verse-reference-bonus',
+          result.showVerseReferenceBonus.toString()
+        );
+        localStorage.setItem('app-show-stopwatch', result.showStopwatch.toString());
+        localStorage.setItem(
+          'app-stopwatch-target-seconds',
+          result.stopwatchTargetSeconds.toString()
+        );
       }
     });
+  }
+
+  private loadStopwatchTargetSeconds(): number {
+    const saved = localStorage.getItem('app-stopwatch-target-seconds');
+    if (saved === null) {
+      return 30;
+    }
+
+    const seconds = Number(saved);
+    return Number.isFinite(seconds) && seconds >= 0 ? seconds : 30;
   }
 
   private copyBoard(board: Category[]): Category[] {

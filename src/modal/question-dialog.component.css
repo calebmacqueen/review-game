@@ -11,8 +11,19 @@
 	text-align: center;
 }
 
-.question-text { font-size: 1.5rem; margin: 8px 0; color: var(--muted-text, rgba(0,0,0,0.6)); font-weight: 900;}
-.points { font-size: 1rem; margin: 4px 0 12px; color: var(--muted-text, rgba(0,0,0,0.6)); }
+.stopwatch {
+	font-size: 1.5rem;
+	font-weight: 700;
+	margin: 0 0 8px;
+	color: var(--muted-text, rgba(0,0,0,0.6));
+}
+
+.stopwatch.over-target {
+	color: red;
+}
+
+.question-text { font-size: 2rem; margin: 8px 0; color: var(--muted-text, rgba(0,0,0,0.6)); font-weight: 900;}
+.points { font-size: 1.5rem; margin: 4px 0 12px; color: var(--muted-text, rgba(0,0,0,0.6)); }
 
 .actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; padding-bottom: 8px; }
 .no-teams { margin: 0; align-self: center; }

@@ -1,10 +1,23 @@
 <mat-card class="question-card">
   <mat-card-content>
     <div class="dialog-body">
+      @if (data.showStopwatch !== false) {
+        <p
+          class="stopwatch"
+          [class.over-target]="elapsedSeconds() >= (data.stopwatchTargetSeconds ?? 30)"
+          aria-live="off"
+          aria-label="Stopwatch"
+        >
+          {{ formatTime(elapsedSeconds()) }}
+        </p>
+      }
       <p class="question-text">{{ data.questionText }}</p>
       <p class="points">Points: {{ data.points }}</p>
-      <mat-checkbox class="verse-ref" (change)="onVerseChange($event)" name="verse-ref">Verse Reference
-        +100</mat-checkbox>
+      @if (data.showVerseReferenceBonus !== false) {
+        <mat-checkbox class="verse-ref" (change)="onVerseChange($event)" name="verse-ref">
+          Verse Reference +100
+        </mat-checkbox>
+      }
     </div>
   </mat-card-content>
   <mat-card-actions align="end" class="actions">
@@ -23,6 +36,5 @@
     @if (teams.length === 0) {
       <p class="no-teams">Enable a team in Settings to award points.</p>
     }
-    <button mat-button type="button" (click)="close()">Close</button>
   </mat-card-actions>
 </mat-card>
