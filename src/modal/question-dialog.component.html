@@ -1,6 +1,16 @@
 <mat-card class="question-card">
   <mat-card-content>
     <div class="dialog-body">
+      @if (data.showStopwatch !== false) {
+        <p
+          class="stopwatch"
+          [class.over-target]="elapsedSeconds() >= (data.stopwatchTargetSeconds ?? 30)"
+          aria-live="off"
+          aria-label="Stopwatch"
+        >
+          {{ formatTime(elapsedSeconds()) }}
+        </p>
+      }
       <p class="question-text">{{ data.questionText }}</p>
       <p class="points">Points: {{ data.points }}</p>
       @if (data.showVerseReferenceBonus !== false) {

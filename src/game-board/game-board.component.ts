@@ -24,6 +24,8 @@ export class GameBoardComponent {
   board = input.required<Category[]>();
   teams = input<TeamConfiguration[]>(DEFAULT_TEAMS);
   showVerseReferenceBonus = input(true);
+  showStopwatch = input(true);
+  stopwatchTargetSeconds = input(30);
 
   // default question to guaruntee not null
   selectedId: string | null = null;
@@ -54,6 +56,8 @@ export class GameBoardComponent {
         points: cell.points,
         teams: this.teams().filter((team) => team.enabled),
         showVerseReferenceBonus: this.showVerseReferenceBonus(),
+        showStopwatch: this.showStopwatch(),
+        stopwatchTargetSeconds: this.stopwatchTargetSeconds(),
         id: qid,
       }
     });

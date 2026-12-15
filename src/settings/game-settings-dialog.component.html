@@ -11,6 +11,29 @@
       >
         Show verse reference bonus
       </mat-slide-toggle>
+      <mat-slide-toggle
+        [(ngModel)]="data.showStopwatch"
+        [ngModelOptions]="{ standalone: true }"
+      >
+        Show stopwatch
+      </mat-slide-toggle>
+      <label class="stopwatch-target">
+        Stopwatch target (seconds)
+        <input
+          type="number"
+          min="0"
+          step="1"
+          required
+          name="stopwatch-target"
+          [(ngModel)]="data.stopwatchTargetSeconds"
+          [ngModelOptions]="{ standalone: true }"
+        />
+      </label>
+      @if (!stopwatchTargetIsValid) {
+        <span class="stopwatch-target-error" role="alert">
+          Enter a target time of zero seconds or more.
+        </span>
+      }
     </div>
   </section>
 
@@ -89,5 +112,13 @@
 
 <mat-dialog-actions align="end">
   <button mat-button type="button" (click)="dialogRef.close()">Cancel</button>
-  <button mat-flat-button color="primary" type="button" (click)="save()">Save</button>
+  <button
+    mat-flat-button
+    color="primary"
+    type="button"
+    (click)="save()"
+    [disabled]="!stopwatchTargetIsValid"
+  >
+    Save
+  </button>
 </mat-dialog-actions>

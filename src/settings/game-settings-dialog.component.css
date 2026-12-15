@@ -12,8 +12,8 @@ h3 {
 
 .appearance-setting {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
+  align-items: flex-start;
+  flex-direction: column;
   gap: 16px;
   padding-bottom: 12px;
   border-bottom: 1px solid var(--mat-sys-outline-variant, #ccc);
@@ -25,8 +25,23 @@ h3 {
 
 .appearance-toggles {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
+  flex-direction: column;
   gap: 16px;
+}
+
+.stopwatch-target {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.stopwatch-target input {
+  width: 88px;
+}
+
+.stopwatch-target-error {
+  color: #b91c1c;
 }
 
 .team-settings {
@@ -104,9 +119,12 @@ textarea {
 
 @media (max-width: 600px) {
   .appearance-toggles {
+    gap: 8px;
+  }
+
+  .stopwatch-target {
     align-items: flex-start;
     flex-direction: column;
-    gap: 8px;
   }
 
   .team-setting {

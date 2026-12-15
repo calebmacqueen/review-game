@@ -11,12 +11,16 @@ export interface GameSettingsDialogData {
   board: Category[];
   teams: TeamConfiguration[];
   showVerseReferenceBonus: boolean;
+  showStopwatch: boolean;
+  stopwatchTargetSeconds: number;
 }
 
 export interface GameSettingsDialogResult {
   board: Category[];
   teams: TeamConfiguration[];
   showVerseReferenceBonus: boolean;
+  showStopwatch: boolean;
+  stopwatchTargetSeconds: number;
 }
 
 @Component({
@@ -35,6 +39,10 @@ export class GameSettingsDialogComponent {
   readonly dialogRef = inject(MatDialogRef<GameSettingsDialogComponent>);
   readonly data = inject<GameSettingsDialogData>(MAT_DIALOG_DATA);
   readonly teamColors = TEAM_COLORS;
+
+  get stopwatchTargetIsValid(): boolean {
+    return Number.isFinite(this.data.stopwatchTargetSeconds) && this.data.stopwatchTargetSeconds >= 0;
+  }
 
   save() {
     this.dialogRef.close(this.data);
